@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keerthiha B — AIML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --border: #E3E7ED;
+    --ink: #1B2430;
+    --muted: #7C8698;
+    --accent: #3457D5;
+    --accent-soft: #E9EDFC;
+    --add: #1E8E5A;
+    --add-soft: #E7F5EE;
+    --warn: #C4453D;
+    --warn-soft: #FBEAEA;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; text-decoration: none; }
+  ::selection{ background: var(--accent-soft); color: var(--accent); }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Editor chrome ---------- */
+  .editor-frame{
+    max-width: 1120px;
+    margin: 28px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(20,25,40,0.04), 0 12px 32px rgba(20,25,40,0.05);
+  }
+  .titlebar{
+    display:flex; align-items:center; gap:8px;
+    padding: 12px 16px;
+    background: #EFF1F5;
+    border-bottom: 1px solid var(--border);
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#FF5F57; } .dot.y{ background:#FEBC2E; } .dot.g{ background:#28C840; }
+  .titlebar-name{
+    margin-left: 12px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .tabs{
+    display:flex; flex-wrap: wrap;
+    background: #FBFBFC;
+    border-bottom: 1px solid var(--border);
+    padding: 0 8px;
+  }
+  .tab{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 11px 16px;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab:hover{ color: var(--ink); background: var(--surface); }
+  .tab.active{ color: var(--accent); background: var(--surface); border-bottom: 2px solid var(--accent); margin-bottom:-1px; }
+
+  main{ padding: 48px clamp(20px, 5vw, 64px) 64px; }
+  section{ scroll-margin-top: 24px; }
+  section + section{ margin-top: 72px; }
+
+  .linehead{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom: 22px;
+  }
+  .linehead .ln{
+    font-family: var(--mono); font-size: 13px; color: var(--border);
+  }
+  .linehead h2{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .linehead::after{
+    content:''; flex:1; height:1px; background: var(--border);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top: 8px;
+  }
+  .hero .prompt{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--add);
+    margin-bottom: 18px;
+  }
+  .hero .prompt::before{ content: '➜ '; color: var(--muted); }
+  .hero h1{
+    font-family: var(--mono);
+    font-size: clamp(32px, 6vw, 54px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .hero h1 .type-name{ color: var(--ink); }
+  .hero h1 .cursor{
+    display:inline-block; width: 3px; height: 0.9em; background: var(--accent);
+    margin-left: 4px; vertical-align: -0.1em;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
+
+  .hero .role-line{
+    font-family: var(--mono); font-size: 15px; color: var(--muted); margin-top: 10px;
+  }
+  .hero .role-line .key{ color: var(--accent); }
+
+  .comment-block{
+    margin-top: 28px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: #4A5468;
+    max-width: 640px;
+  }
+  .comment-block .c{ color: #9AA5B8; }
+
+  .hero-meta{
+    margin-top: 30px;
+    display:flex; flex-wrap:wrap; gap: 10px;
+  }
+  .chip{
+    font-family: var(--mono); font-size: 12.5px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .chip svg{ vertical-align: -3px; margin-right: 5px; }
+
+  /* ---------- Skills as JSON ---------- */
+  .json-card{
+    background: #1B2430;
+    color: #D6DBE5;
+    border-radius: 10px;
+    padding: 24px 26px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    overflow-x: auto;
+    line-height: 1.9;
+  }
+  .json-card .k{ color: #7FB0FF; }
+  .json-card .s{ color: #9CDCB4; }
+  .json-card .p{ color: #6B7688; }
+  .json-card .b{ color: #E5C07B; }
+
+  /* ---------- Git log (education + certs) ---------- */
+  .gitlog{
+    position: relative;
+    padding-left: 28px;
+  }
+  .gitlog::before{
+    content:'';
+    position:absolute; left: 5px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--border);
+  }
+  .commit{
+    position: relative;
+    padding-bottom: 30px;
+  }
+  .commit:last-child{ padding-bottom: 0; }
+  .commit::before{
+    content:'';
+    position:absolute; left: -28px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--surface);
+    border: 2.5px solid var(--accent);
+  }
+  .commit-head{
+    display:flex; align-items:baseline; gap: 10px; flex-wrap: wrap;
+    font-family: var(--mono);
+  }
+  .commit-hash{
+    color: var(--accent); font-size: 13px; font-weight: 600;
+    background: var(--accent-soft); padding: 2px 8px; border-radius: 4px;
+  }
+  .commit-msg{ font-weight: 600; font-size: 15.5px; color: var(--ink); font-family: var(--sans); }
+  .commit-date{ font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+  .commit-body{ margin-top: 8px; color: #4A5468; font-size: 14px; max-width: 560px; }
+  .commit-tag{
+    display:inline-block; margin-top: 8px;
+    font-family: var(--mono); font-size: 11.5px;
+    padding: 2px 8px; border-radius: 4px;
+    background: var(--add-soft); color: var(--add);
+  }
+
+  /* ---------- Certifications as merged PRs ---------- */
+  .pr-list{ display:flex; flex-direction:column; gap: 12px; }
+  .pr{
+    display:flex; align-items:center; gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .pr:hover{ border-color: #C8D2E8; }
+  .pr-icon{
+    flex-shrink:0; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pr-title{ font-size: 14.5px; font-weight: 600; }
+  .pr-meta{ font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Projects as repo cards ---------- */
+  .repo-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media (max-width: 720px){ .repo-grid{ grid-template-columns: 1fr; } }
+  .repo-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    display:flex; flex-direction:column; gap: 12px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .repo-card:hover{ border-color: var(--accent); transform: translateY(-2px); }
+  .repo-name{
+    font-family: var(--mono); font-weight: 700; font-size: 16px; color: var(--ink);
+    display:flex; align-items:center; gap: 8px;
+  }
+  .repo-name svg{ color: var(--muted); }
+  .repo-desc{ font-size: 14px; color: #4A5468; flex:1; }
+  .repo-diff{
+    font-family: var(--mono); font-size: 12px;
+    background: #FAFBFC; border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .diff-add{ color: var(--add); }
+  .diff-add::before{ content:'+ '; }
+  .repo-footer{
+    display:flex; justify-content: space-between; align-items:center;
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  }
+  .lang-dot{
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background: var(--accent); margin-right: 6px; vertical-align: -1px;
+  }
+
+  /* ---------- Contact terminal ---------- */
+  .terminal{
+    background: #1B2430;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .terminal .titlebar{ background: #232D3B; border-bottom: 1px solid #2E3A4C; }
+  .terminal .titlebar-name{ color: #6B7688; }
+  .term-body{
+    padding: 24px 26px 28px;
+    font-family: var(--mono); font-size: 13.5px;
+    color: #D6DBE5;
+  }
+  .term-line{ margin-bottom: 10px; }
+  .term-line .prompt-sym{ color: var(--add); }
+  .term-line .flag{ color: #7FB0FF; }
+  .term-out{ color: #9AA5B8; margin: 4px 0 16px 18px; }
+  .term-out a{ color: #E5C07B; border-bottom: 1px dotted transparent; }
+  .term-out a:hover{ border-color: #E5C07B; }
+  .term-out.ok::before{ content: '✓ '; color: var(--add); }
+
+  footer{
+    text-align:center; padding: 30px 20px 44px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+
+  @media (max-width: 600px){
+    main{ padding: 36px 18px 48px; }
+    .commit-date{ margin-left: 0; }
+    .titlebar-name{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="editor-frame">
+  <div class="titlebar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="titlebar-name">keerthiha-b — portfolio — vsb-engineering-college</span>
+  </div>
+  <nav class="tabs">
+    <a class="tab active" href="#about">about</a>
+    <a class="tab" href="#education">education</a>
+    <a class="tab" href="#skills">skills</a>
+    <a class="tab" href="#certifications">certifications</a>
+    <a class="tab" href="#projects">projects</a>
+    <a class="tab" href="#contact">contact</a>
+  </nav>
+
+  <main>
+
+    <!-- HERO / ABOUT -->
+    <section class="hero" id="about">
+      <div class="prompt">whoami</div>
+      <h1><span class="type-name">Keerthiha B</span><span class="cursor"></span></h1>
+      <div class="role-line">role: <span class="key">"Aspiring AIML Engineer & Software Developer"</span></div>
+
+      <div class="comment-block">
+        <span class="c">/* career objective */</span><br>
+        Final-year Computer Science (AI &amp; ML) student who enjoys building practical
+        machine-learning and IoT solutions. Quick learner, comfortable picking up new
+        tools fast, and someone who works well in a team to ship working software.
+      </div>
+
+      <div class="hero-meta">
+        <span class="chip">📍 Paramathi Velur, Namakkal (DT), Tamil Nadu</span>
+        <span class="chip">🎓 B.E. CSE (AI &amp; ML) — CGPA 7.95/10</span>
+        <span class="chip">🗣️ English — Fluent</span>
+        <span class="chip">🗣️ Tamil — Native</span>
+        <a class="chip" href="https://www.linkedin.com/in/keerthiha-b-749b30356" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <a class="chip" href="https://github.com/Bkeerthiha" target="_blank" rel="noopener">💻 GitHub</a>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="linehead"><span class="ln">02</span><h2>education</h2></div>
+      <div class="gitlog">
+
+        <div class="commit">
+          <div class="commit-head">
+            <span class="commit-hash">#be2026</span>
+            <span class="commit-msg">B.E. — Computer Science Engineering (AI &amp; ML)</span>
+            <span class="commit-date">expected 2026</span>
+          </div>
+          <div class="commit-body">V.S.B Engineering College, Karudayampalayam, Karur, Tamil Nadu — CGPA 7.95/10</div>
+          <span class="commit-tag">current</span>
+        </div>
+
+        <div class="commit">
+          <div class="commit-head">
+            <span class="commit-hash">#hsc2023</span>
+            <span class="commit-msg">HSC — Computer Science, Mathematics</span>
+            <span class="commit-date">06/2022 – 05/2023</span>
+          </div>
+          <div class="commit-body">TNPL Matric Hr. Sec. School, Karur, Tamil Nadu — Scored 66.05%</div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-head">
+            <span class="commit-hash">#sslc2021</span>
+            <span class="commit-msg">SSLC — Common Eligibility Examination</span>
+            <span class="commit-date">06/2020 – 05/2021</span>
+          </div>
+          <div class="commit-body">TNPL Matric Hr. Sec. School, Karur, Tamil Nadu</div>
+          <span class="commit-tag" style="background:var(--accent-soft);color:var(--accent);">passed</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="linehead"><span class="ln">03</span><h2>skills</h2></div>
+      <div class="json-card"><pre style="white-space:pre-wrap; margin:0;"><span class="p">{</span>
+  <span class="k">"languages"</span><span class="p">:</span> [<span class="s">"Java"</span><span class="p">,</span> <span class="s">"Python"</span>]<span class="p">,</span>
+  <span class="k">"focus_areas"</span><span class="p">:</span> [<span class="s">"Machine Learning"</span><span class="p">,</span> <span class="s">"Data Science"</span>]<span class="p">,</span>
+  <span class="k">"tools"</span><span class="p">:</span> [<span class="s">"GitHub"</span><span class="p">,</span> <span class="s">"VS Code"</span><span class="p">,</span> <span class="s">"Claude"</span>]<span class="p">,</span>
+  <span class="k">"soft_skills"</span><span class="p">:</span> [<span class="s">"Teamwork"</span><span class="p">,</span> <span class="s">"Time management"</span><span class="p">,</span> <span class="s">"Quick learner"</span><span class="p">,</span> <span class="s">"Adaptability"</span>]<span class="p">,</span>
+  <span class="k">"languages_spoken"</span><span class="p">:</span> [<span class="s">"Tamil"</span><span class="p">,</span> <span class="s">"English"</span><span class="p">]</span> <span class="p">// native, fluent</span>
+<span class="p">}</span></pre></div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="linehead"><span class="ln">04</span><h2>certifications — merged</h2></div>
+      <div class="pr-list">
+        <div class="pr">
+          <div class="pr-icon">✓</div>
+          <div>
+            <div class="pr-title">Introduction to Prompt Engineering</div>
+            <div class="pr-meta">SimpleLearn / SkillUp</div>
+          </div>
+        </div>
+        <div class="pr">
+          <div class="pr-icon">✓</div>
+          <div>
+            <div class="pr-title">UiPath Automation Business Analyst Training</div>
+            <div class="pr-meta">UiPath</div>
+          </div>
+        </div>
+        <div class="pr">
+          <div class="pr-icon">✓</div>
+          <div>
+            <div class="pr-title">Introduction to IoT and Digital Transformation</div>
+            <div class="pr-meta">NASSCOM</div>
+          </div>
+        </div>
+        <div class="pr">
+          <div class="pr-icon">✓</div>
+          <div>
+            <div class="pr-title">Data Science for Beginners</div>
+            <div class="pr-meta">Board Infinity</div>
+          </div>
+        </div>
+        <div class="pr">
+          <div class="pr-icon">✓</div>
+          <div>
+            <div class="pr-title">Java &amp; Python Courses</div>
+            <div class="pr-meta">Great Learning</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="linehead"><span class="ln">05</span><h2>projects</h2></div>
+      <div class="repo-grid">
+
+        <div class="repo-card">
+          <div class="repo-name">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h9l3 3v9H2z" stroke="currentColor" stroke-width="1.4"/></svg>
+            smart-waste-management-system
+          </div>
+          <div class="repo-desc">
+            IoT-based system to monitor waste levels in real time and improve
+            garbage collection efficiency across a locality.
+          </div>
+          <div class="repo-diff">
+            <div class="diff-add">Live bin-level sensing over IoT</div>
+            <div class="diff-add">Efficient collection-route triggers</div>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-dot"></span>Domain: Internet of Things (IoT)</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div class="repo-name">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h9l3 3v9H2z" stroke="currentColor" stroke-width="1.4"/></svg>
+            ai-code-reviewer
+          </div>
+          <div class="repo-desc">
+            AI-powered code review tool that scans source code, flags errors,
+            and surfaces bugs for the reviewer automatically.
+          </div>
+          <div class="repo-diff">
+            <div class="diff-add">Automated error &amp; bug detection</div>
+            <div class="diff-add">NLP-driven review suggestions</div>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-dot" style="background:#E5C07B;"></span>Tech: Python, NLP</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div class="repo-name">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h9l3 3v9H2z" stroke="currentColor" stroke-width="1.4"/></svg>
+            omnimart
+          </div>
+          <div class="repo-desc">
+            AI-powered e-commerce platform with personalized product
+            recommendations and an AI chatbot for customer interaction.
+          </div>
+          <div class="repo-diff">
+            <div class="diff-add">Personalized product recommendations</div>
+            <div class="diff-add">AI chatbot for customer interaction</div>
+            <div class="diff-add">Secure user authentication &amp; order management</div>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-dot" style="background:#9CDCB4;"></span>Tech: Python, Flask, HTML, CSS, JS, AI</span>
+          </div>
+        </div>
+
+        <div class="repo-card">
+          <div class="repo-name">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h9l3 3v9H2z" stroke="currentColor" stroke-width="1.4"/></svg>
+            ai-healthcare-assistant
+          </div>
+          <div class="repo-desc">
+            AI-powered healthcare application for appointment booking,
+            medicine reminders, and disease symptom checking.
+          </div>
+          <div class="repo-diff">
+            <div class="diff-add">Appointment booking</div>
+            <div class="diff-add">Medicine reminders</div>
+            <div class="diff-add">Disease symptom checker</div>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-dot" style="background:#7FB0FF;"></span>Tech: Python, Flask, HTML, CSS, JS, AI Agent</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="linehead"><span class="ln">06</span><h2>contact</h2></div>
+      <div class="terminal">
+        <div class="titlebar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="titlebar-name">zsh</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line"><span class="prompt-sym">➜</span> contact <span class="flag">--email</span></div>
+          <div class="term-out ok"><a href="mailto:keerthiha86@gmail.com">keerthiha86@gmail.com</a></div>
+
+          <div class="term-line"><span class="prompt-sym">➜</span> contact <span class="flag">--phone</span></div>
+          <div class="term-out ok"><a href="tel:+9177871083126">+91 77871 083126</a></div>
+
+          <div class="term-line"><span class="prompt-sym">➜</span> contact <span class="flag">--location</span></div>
+          <div class="term-out ok">Paramathi Velur, Namakkal (DT), Tamil Nadu</div>
+
+          <div class="term-line"><span class="prompt-sym">➜</span> contact <span class="flag">--linkedin</span></div>
+          <div class="term-out ok"><a href="https://www.linkedin.com/in/keerthiha-b-749b30356" target="_blank" rel="noopener">linkedin.com/in/keerthiha-b-749b30356</a></div>
+
+          <div class="term-line"><span class="prompt-sym">➜</span> contact <span class="flag">--github</span></div>
+          <div class="term-out ok"><a href="https://github.com/Bkeerthiha" target="_blank" rel="noopener">github.com/Bkeerthiha</a></div>
+
+          <div class="term-line"><span class="prompt-sym">➜</span> status</div>
+          <div class="term-out ok">Open to entry-level Software / AIML roles</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Keerthiha B — built with a text editor, not a template.</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const tabs = document.querySelectorAll('.tab');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        tabs.forEach(t=>t.classList.remove('active'));
+        const match = document.querySelector('.tab[href="#'+entry.target.id+'"]');
+        if(match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s=>io.observe(s));
+</script>
+
+</body>
+</html>
